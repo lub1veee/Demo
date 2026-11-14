@@ -1,4 +1,7 @@
-﻿using System.Configuration;
+﻿using Demo.Models;
+using Demo.Services;
+using Microsoft.EntityFrameworkCore;
+using System.Configuration;
 using System.Data;
 using System.Windows;
 
