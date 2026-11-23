@@ -7,11 +7,87 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="CatalogPage">
-
-    <Grid>
+    <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition/>
-            <RowDefinition/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="0,0,0,8"
+                   Background="{StaticResource AdditionalBackgroundBrush}">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <TextBlock x:Name="UserNameTextBlock" VerticalAlignment="Center" FontWeight="Bold" />
+                <Button Content="Выход" Click="LogoutButton_Click" />
+            </StackPanel>
+            <Image Source="/Resources/icon.png" Height="50" DockPanel.Dock="Left"
+                   Margin="5,0,10,0" Stretch="Uniform" />
+            <TextBlock Text="Товары" FontSize="22" VerticalAlignment="Center" />
+        </DockPanel>
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+            <StackPanel x:Name="SearchPanel" Orientation="Horizontal">
+                <TextBox x:Name="SearchTextBox" Width="240" TextChanged="Filter_Changed"
+                         ToolTip="Поиск по артикулу, названию, описанию, категории, производителю, поставщику" />
+                <ComboBox x:Name="SortComboBox" Width="190" SelectedIndex="0"
+                          SelectionChanged="Filter_Changed">
+                    <ComboBoxItem Content="Без сортировки" />
+                    <ComboBoxItem Content="Количество ↑" />
+                    <ComboBoxItem Content="Количество ↓" />
+                    <ComboBoxItem Content="Цена ↑" />
+                    <ComboBoxItem Content="Цена ↓" />
+                </ComboBox>
+                <ComboBox x:Name="SupplierComboBox" Width="200" SelectionChanged="Filter_Changed" />
+            </StackPanel>
+            <Button x:Name="OrdersButton" Content="Заказы" Click="OrdersButton_Click" />
+            <Button x:Name="AddButton" Content="Добавить товар" Click="AddButton_Click" />
+            <Button x:Name="DeleteButton" Content="Удалить товар" Click="DeleteButton_Click" />
+        </WrapPanel>
+        <ListBox x:Name="ProductsListBox" Grid.Row="2" HorizontalContentAlignment="Stretch"
+                 MouseDoubleClick="ProductsListBox_MouseDoubleClick">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{Binding RowBackground}" BorderBrush="Black"
+                            BorderThickness="1" Padding="6">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="170" />
+                            </Grid.ColumnDefinitions>
+
+                            <Image Grid.Column="0" Source="{Binding ImageSource}" Width="140" Height="93"
+                                   Stretch="Uniform" />
+
+                            <StackPanel Grid.Column="1" Margin="10,0">
+                                <TextBlock Text="{Binding CategoryName}" FontWeight="Bold" />
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"
+                                           TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Description, StringFormat='Описание: {0}'}"
+                                           TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding ManufacturerName, StringFormat='Производитель: {0}'}" />
+                                <TextBlock Text="{Binding SupplierName, StringFormat='Поставщик: {0}'}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Цена: " />
+                                    <TextBlock Text="{Binding Price, StringFormat='{}{0:N2}'}"
+                                               Foreground="Red" TextDecorations="Strikethrough"
+                                               Visibility="{Binding HasDiscount,
+                                                   Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBlock Text="{Binding FinalPrice, StringFormat=' {0:N2}'}"
+                                               Foreground="Black" />
+                                    <TextBlock Text="{Binding Unit, StringFormat=' руб. / {0}'}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding Quantity, StringFormat='На складе: {0}'}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center"
+                                        HorizontalAlignment="Center">
+                                <TextBlock Text="Действующая скидка" TextAlignment="Center" />
+                                <TextBlock Text="{Binding Sale, StringFormat='{}{0}%'}"
+                                           FontSize="24" FontWeight="Bold" TextAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
     </Grid>
 </Page>
