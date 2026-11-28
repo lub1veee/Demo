@@ -27,11 +27,10 @@ namespace Demo.Pages
             _context = new ToyShopContext();
             
         }
-
         private void AuthClick(object sender, RoutedEventArgs e)
         {
             string loginUser = LoginBox.Text;
-            string passUser = PasswordBox.Text;
+            string passUser = PasswordInput.Password;
             if(loginUser == "" ||  passUser == "")
             {
                 MessageBox.Show("Не все поля заполнены!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -50,11 +49,6 @@ namespace Demo.Pages
             Session.CurrentUser = user;
             NavigationService.Navigate(new CatalogPage());
             MessageBox.Show("Успешный вход в аккаунт", "Вход выполнен", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-
-        private void RegistrClick(object sender, RoutedEventArgs e)
-        {
-            NavigationService.Navigate(new RegisterPage());
         }
     }
 }

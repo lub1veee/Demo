@@ -201,7 +201,6 @@ namespace Demo.Pages
                 Product product = context.Products.First(item => item.Id == selected.Id);
                 context.Products.Remove(product);
                 context.SaveChanges();
-                ImageService.DeleteIfCustom(selected.Image);
                 LoadProducts();
             }
             catch (Exception ex)
