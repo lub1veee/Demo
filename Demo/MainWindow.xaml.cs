@@ -19,8 +19,10 @@ namespace Demo
     {
         public MainWindow()
         {
-            InitializeComponent(); MainFrame.Navigated += MainFrame_Navigated;
+            InitializeComponent(); 
+            MainFrame.Navigated += MainFrame_Navigated;
             MainFrame.Navigate(new AuthPage());
+
         }
 
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)

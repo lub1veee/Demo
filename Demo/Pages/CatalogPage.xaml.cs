@@ -1,27 +1,17 @@
 ﻿using Demo.Models;
 using Demo.Services;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace Demo.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для CatalogPage.xaml
-    /// </summary>
     public partial class CatalogPage : Page
     {
         private const string AllSuppliersText = "Все поставщики";
+
         private List<Product> _allProducts = new List<Product>();
         private bool _isInitialized;
 
@@ -39,6 +29,7 @@ namespace Demo.Pages
         {
             LoadProducts();
         }
+
         private void ConfigureInterfaceByRole()
         {
             SearchPanel.Visibility = Session.IsStaff ? Visibility.Visible : Visibility.Collapsed;
@@ -92,6 +83,7 @@ namespace Demo.Pages
         {
             ApplyFilters();
         }
+
         private void ApplyFilters()
         {
             if (!_isInitialized)
@@ -113,7 +105,7 @@ namespace Demo.Pages
                 if (SupplierComboBox.SelectedIndex > 0)
                 {
                     string supplier = (string)SupplierComboBox.SelectedItem;
-                    result = result.Where(product => product.Supplier.Name == supplier);
+                    result = result.Where(product => product.SupplierName == supplier);
                 }
 
                 result = ApplySort(result);
@@ -126,8 +118,8 @@ namespace Demo.Pages
         {
             string[] textFields =
             {
-                product.Article, product.Name, product.Category.Name, product.Description,
-                product.Manufacturer.Name, product.Supplier.Name, product.Unit
+                product.Article, product.Name, product.CategoryName, product.Description,
+                product.ManufacturerName, product.SupplierName, product.Unit
             };
 
             return textFields.Any(field =>
@@ -180,6 +172,7 @@ namespace Demo.Pages
             {
                 using var context = new ToyShopContext();
 
+                // Товар, который есть хотя бы в одном заказе, удалять нельзя
                 if (context.OrderProducts.Any(item => item.ProductId == selected.Id))
                 {
                     MessageBox.Show(
@@ -202,6 +195,9 @@ namespace Demo.Pages
                 context.Products.Remove(product);
                 context.SaveChanges();
                 LoadProducts();
+                MessageBox.Show(
+                    "Товар удалён.",
+                    "Удаление выполнено", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
@@ -222,11 +218,11 @@ namespace Demo.Pages
 
         private static void ShowDatabaseError(Exception ex)
         {
+            Debug.WriteLine($"Ошибка работы с БД: {ex}");
             MessageBox.Show(
                 "Ошибка при работе с базой данных. Проверьте подключение и повторите действие.\n\n"
                 + ex.Message,
                 "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
-}
 }
