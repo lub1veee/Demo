@@ -14,6 +14,7 @@
             <Setter Property="Foreground" Value="Black" />
             <Setter Property="Padding" Value="14,6" />
             <Setter Property="Margin" Value="4" />
+            <Setter Property="Cursor" Value="Hand"/>
         </Style>
         <Style TargetType="TextBox">
             <Setter Property="Margin" Value="4" />
@@ -27,6 +28,7 @@
 
         <Style TargetType="ComboBox">
             <Setter Property="Margin" Value="4" />
+            <Setter Property="Cursor" Value="Hand"/>
         </Style>
     </Application.Resources>
 </Application>
