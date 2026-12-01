@@ -97,6 +97,7 @@ namespace Demo.Pages
                 preview.CacheOption = BitmapCacheOption.OnLoad;
                 preview.UriSource = new Uri(dialog.FileName);
                 preview.EndInit();
+                preview.Freeze();
                 ProductImage.Source = preview;
                 _selectedImageSourcePath = dialog.FileName;
             }
