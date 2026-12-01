@@ -50,9 +50,6 @@ public partial class Product
     }
 
     private const string ResourcePackPrefix = "pack://application:,,,/Resources/";
-
-    // Порядок поиска: файл в папке приложения (загружено админом),
-    // затем ресурс, вшитый в exe, затем заглушка
     public BitmapImage ImageSource
     {
         get
@@ -79,8 +76,6 @@ public partial class Product
         }
     }
 
-    // У вшитого ресурса нельзя проверить наличие через File.Exists,
-    // поэтому при его отсутствии перехватываем IOException
     private static BitmapImage? TryLoadEmbedded(string fileName)
     {
         try
