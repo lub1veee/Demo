@@ -20,7 +20,7 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
         <StackPanel Grid.Row="1" Grid.Column="1" VerticalAlignment="Center">
-            <TextBlock Text="Вход в аккаунт" FontSize="20"/>
+            <TextBlock Text="Вход в аккаунт" FontSize="20" HorizontalAlignment="Center" Margin="0,5"/>
             <TextBlock Text="Введите логин:"/>
             <TextBox x:Name="LoginTextBox"/>
             <TextBlock Text="Введите пароль:"/>

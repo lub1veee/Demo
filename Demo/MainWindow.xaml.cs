@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Demo.Pages;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +20,15 @@ namespace Demo
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigated += Frame_Navigate;
+            MainFrame.Navigate(new AuthPage());
+        }
+        public void Frame_Navigate(object sender, NavigationEventArgs e)
+        {
+            if(e.Content is Page page)
+            {
+                Title = page.Title;
+            }
         }
     }
 }

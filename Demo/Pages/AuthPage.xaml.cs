@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Demo.Models;
+using Demo.Services;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -18,14 +20,22 @@ namespace Demo.Pages
     /// </summary>
     public partial class AuthPage : Page
     {
+        private readonly VeloShopContext _context;
         public AuthPage()
         {
             InitializeComponent();
+            _context = App.Context;
         }
 
         private void LogInClick(object sender, RoutedEventArgs e)
         {
-
+            string loginUser = LoginTextBox.Text;
+            string passwordUsers = PasswordBox.Password;
+            var users = _context.Users.FirstOrDefault(u => u.Login == loginUser);
+            if(loginUser == null)
+            {
+                new MessageBoxError("Пользователь не нвйден!");
+            }
         }
 
         private void NoLoginClick(object sender, RoutedEventArgs e)
