@@ -1,0 +1,73 @@
+﻿using System.IO;
+using System.Windows.Media.Imaging;
+
+namespace Demo.Models;
+public partial class Product
+{
+    public const string ImagesFolder = "Resources";
+    public const string PlaceholderFileName = "picture.png";
+
+    private const int HighDiscountThreshold = 17;
+    private const string HighDiscountColor = "#FFDEAD";
+    private const string OutOfStockColor = "#ADD8E6";
+    private const string DefaultRowColor = "#FFFFFF";
+
+    public string CategoryName => Category?.Name ?? "";
+
+    public string ManufacturerName => Manufacturer?.Name ?? "";
+
+    public string SupplierName => Supplier?.Name ?? "";
+
+    public decimal FinalPrice => Math.Round(Price * (100 - Sale) / 100, 2);
+
+    public bool HasDiscount => Sale > 0;
+    public string RowBackground
+    {
+        get
+        {
+            if (Quantity == 0)
+            {
+                return OutOfStockColor;
+            }
+
+            if (Sale > HighDiscountThreshold)
+            {
+                return HighDiscountColor;
+            }
+
+            return DefaultRowColor;
+        }
+    }
+
+    public static string GetImageFullPath(string fileName)
+    {
+        return Path.Combine(
+            AppDomain.CurrentDomain.BaseDirectory, ImagesFolder, Path.GetFileName(fileName));
+    }
+
+    public BitmapImage ImageSource
+    {
+        get
+        {
+            string path = GetImageFullPath(PlaceholderFileName);
+
+            if (!string.IsNullOrWhiteSpace(Image))
+            {
+                string candidate = GetImageFullPath(Image);
+
+                if (File.Exists(candidate))
+                {
+                    path = candidate;
+                }
+            }
+
+            var bitmap = new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.CacheOption = BitmapCacheOption.OnLoad;
+            bitmap.UriSource = new Uri(path);
+            bitmap.EndInit();
+            bitmap.Freeze();
+            return bitmap;
+        }
+    }
+}
