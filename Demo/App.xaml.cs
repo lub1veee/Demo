@@ -13,5 +13,4 @@ namespace Demo
     public partial class App : Application
     {
     }
-
 }

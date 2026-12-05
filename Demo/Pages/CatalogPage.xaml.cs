@@ -49,7 +49,7 @@ namespace Demo.Pages
             {
                 using var context = new ToyShopContext();
                 var names = new List<string> { AllSuppliersText };
-                names.AddRange(context.Suppliers.OrderBy(item => item.Name).Select(item => item.Name));
+                names.AddRange(context.Suppliers.OrderBy(s => s.Name).Select(s => s.Name));
                 SupplierComboBox.ItemsSource = names;
                 SupplierComboBox.SelectedIndex = 0;
             }
@@ -65,11 +65,11 @@ namespace Demo.Pages
             {
                 using var context = new ToyShopContext();
                 _allProducts = context.Products
-                    .Include(item => item.Category)
-                    .Include(item => item.Manufacturer)
-                    .Include(item => item.Supplier)
+                    .Include(p => p.Category)
+                    .Include(p => p.Manufacturer)
+                    .Include(p => p.Supplier)
                     .AsNoTracking()
-                    .OrderBy(item => item.Id)
+                    .OrderBy(p => p.Id)
                     .ToList();
                 ApplyFilters();
             }
@@ -171,9 +171,7 @@ namespace Demo.Pages
             try
             {
                 using var context = new ToyShopContext();
-
-                // Товар, который есть хотя бы в одном заказе, удалять нельзя
-                if (context.OrderProducts.Any(item => item.ProductId == selected.Id))
+                if (context.OrderProducts.Any(op => op.ProductId == selected.Id))
                 {
                     MessageBox.Show(
                         "Товар «" + selected.Name + "» присутствует в заказах, поэтому его нельзя удалить. "
@@ -191,7 +189,7 @@ namespace Demo.Pages
                     return;
                 }
 
-                Product product = context.Products.First(item => item.Id == selected.Id);
+                Product product = context.Products.First(p => p.Id == selected.Id);
                 context.Products.Remove(product);
                 context.SaveChanges();
                 LoadProducts();
