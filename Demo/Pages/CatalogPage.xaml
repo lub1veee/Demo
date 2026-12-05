@@ -41,49 +41,72 @@
             <Button x:Name="AddButton" Content="Добавить товар" Click="AddButton_Click" />
             <Button x:Name="DeleteButton" Content="Удалить товар" Click="DeleteButton_Click" />
         </WrapPanel>
-        <ListBox x:Name="ProductsListBox" Grid.Row="2" HorizontalContentAlignment="Stretch"
-                 MouseDoubleClick="ProductsListBox_MouseDoubleClick">
+        <ListBox x:Name="ProductsListBox" Grid.Row="2"
+         HorizontalContentAlignment="Stretch"
+         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+         MouseDoubleClick="ProductsListBox_MouseDoubleClick">
+
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0,0,0,6" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border Background="{Binding RowBackground}" BorderBrush="Black"
-                            BorderThickness="1" Padding="6">
+                    BorderThickness="2" Padding="6">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="200" />
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="180" />
                             </Grid.ColumnDefinitions>
 
-                            <Image Grid.Column="0" Source="{Binding ImageSource}" Width="140" Height="93"
-                                   Stretch="Uniform" />
+                            <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1"
+                            Margin="0,0,6,0" Padding="6">
+                                <Image Source="{Binding ImageSource}" Height="200" Stretch="Uniform"
+                               VerticalAlignment="Center" />
+                            </Border>
 
-                            <StackPanel Grid.Column="1" Margin="10,0">
-                                <TextBlock Text="{Binding CategoryName}" FontWeight="Bold" />
-                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"
-                                           TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding Description, StringFormat='Описание: {0}'}"
-                                           TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding ManufacturerName, StringFormat='Производитель: {0}'}" />
-                                <TextBlock Text="{Binding SupplierName, StringFormat='Поставщик: {0}'}" />
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Цена: " />
-                                    <TextBlock Text="{Binding Price, StringFormat='{}{0:N2}'}"
-                                               Foreground="Red" TextDecorations="Strikethrough"
-                                               Visibility="{Binding HasDiscount,
-                                                   Converter={StaticResource BoolToVisibility}}" />
-                                    <TextBlock Text="{Binding FinalPrice, StringFormat=' {0:N2}'}"
-                                               Foreground="Black" />
-                                    <TextBlock Text="{Binding Unit, StringFormat=' руб. / {0}'}" />
+                            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1"
+                            Margin="0,0,6,0" Padding="8">
+                                <StackPanel>
+                                    <TextBlock FontWeight="Bold" FontSize="16" TextWrapping="Wrap">
+                                <Run Text="{Binding CategoryName, Mode=OneWay}" />
+                                <Run Text=" | " />
+                                <Run Text="{Binding Name, Mode=OneWay}" />
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Description, StringFormat='Описание: {0}'}"
+                                       TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding ManufacturerName, StringFormat='Производитель: {0}'}"
+                                       TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding SupplierName, StringFormat='Поставщик: {0}'}"
+                                       TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Цена: " />
+                                        <TextBlock Text="{Binding Price, StringFormat='{}{0:N2}'}"
+                                           Foreground="Red" TextDecorations="Strikethrough"
+                                           Visibility="{Binding HasDiscount,
+                                               Converter={StaticResource BoolToVisibility}}" />
+                                        <TextBlock Text="{Binding FinalPrice, StringFormat=' {0:N2}'}"
+                                           Foreground="Black" />
+                                        <TextBlock Text=" руб." />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Unit, StringFormat='Единица измерения: {0}'}" />
+                                    <TextBlock Text="{Binding Quantity, StringFormat='Количество на складе: {0}'}" />
                                 </StackPanel>
-                                <TextBlock Text="{Binding Quantity, StringFormat='На складе: {0}'}" />
-                            </StackPanel>
-
-                            <StackPanel Grid.Column="2" VerticalAlignment="Center"
-                                        HorizontalAlignment="Center">
-                                <TextBlock Text="Действующая скидка" TextAlignment="Center" />
-                                <TextBlock Text="{Binding Sale, StringFormat='{}{0}%'}"
-                                           FontSize="24" FontWeight="Bold" TextAlignment="Center" />
-                            </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Padding="6">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="Действующая скидка" TextAlignment="Center"
+                                       TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Sale, StringFormat='{}{0}%'}"
+                                       FontSize="24" FontWeight="Bold" TextAlignment="Center" />
+                                </StackPanel>
+                            </Border>
                         </Grid>
                     </Border>
                 </DataTemplate>
