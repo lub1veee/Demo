@@ -32,9 +32,10 @@ namespace Demo.Pages
             string loginUser = LoginTextBox.Text;
             string passwordUsers = PasswordBox.Password;
             var users = _context.Users.FirstOrDefault(u => u.Login == loginUser);
-            if(loginUser == null)
+            if(loginUser == "" && passwordUsers == "")
             {
-                new MessageBoxError("Пользователь не нвйден!");
+                MessageBox.Show("Не все поля заполнены!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
         }
 
