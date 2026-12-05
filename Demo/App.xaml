@@ -15,27 +15,20 @@
             <Setter Property="Padding" Value="14,6" />
             <Setter Property="Margin" Value="4" />
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontFamily" Value="Arial"/>
         </Style>
         <Style TargetType="TextBox">
             <Setter Property="Margin" Value="4" />
             <Setter Property="Padding" Value="4" />
-            <Setter Property="FontFamily" Value="Arial"/>
         </Style>
 
         <Style TargetType="PasswordBox">
             <Setter Property="Margin" Value="4" />
             <Setter Property="Padding" Value="4" />
-            <Setter Property="FontFamily" Value="Arial"/>
         </Style>
 
         <Style TargetType="ComboBox">
             <Setter Property="Margin" Value="4" />
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontFamily" Value="Arial"/>
-        </Style>
-        <Style TargetType="ListBox">
-            <Setter Property="FontFamily" Value="Arial"/>
         </Style>
     </Application.Resources>
 </Application>
