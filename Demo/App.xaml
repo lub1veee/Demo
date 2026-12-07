@@ -4,16 +4,32 @@
              xmlns:local="clr-namespace:Demo"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <Style TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="Arial"/>
-            <Setter Property="FontSize" Value="15"/>
-        </Style>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <SolidColorBrush x:Key="MainBackgroundBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="AdditionalBackgroundBrush" Color="#6A5ACD" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#4B0082" />
+
         <Style TargetType="Button">
-            <Setter Property="Background" Value="#4B0082"/>
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="Padding" Value="14,6" />
+            <Setter Property="Margin" Value="4" />
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontFamily" Value="Arial"/>
-            <Setter Property="FontSize" Value="15"/>
             <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Padding" Value="4" />
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Padding" Value="4" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Cursor" Value="Hand"/>
         </Style>
     </Application.Resources>
 </Application>
