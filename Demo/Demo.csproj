@@ -6,15 +6,54 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <ApplicationIcon>icon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="icon.ico" />
+    <None Remove="Resources\2G3280.jpg" />
+    <None Remove="Resources\3L7RCZ.jpg" />
+    <None Remove="Resources\3XBOTN.jpeg" />
+    <None Remove="Resources\BPV4MM.jpg" />
+    <None Remove="Resources\F895RB.jpg" />
+    <None Remove="Resources\icon.png" />
+    <None Remove="Resources\JVL42J.jpg" />
+    <None Remove="Resources\MIO8YV.jpg" />
+    <None Remove="Resources\picture.png" />
+    <None Remove="Resources\PMEZMH.jpg" />
+    <None Remove="Resources\S72AM3.jpg" />
+    <None Remove="Resources\UER2QD.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\3XBOTN.jpeg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\3L7RCZ.jpg" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.34" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\2G3280.jpg" />
+    <Resource Include="Resources\BPV4MM.jpg" />
+    <Resource Include="Resources\F895RB.jpg" />
+    <Resource Include="Resources\icon.png" />
+    <Resource Include="Resources\JVL42J.jpg" />
+    <Resource Include="Resources\MIO8YV.jpg" />
+    <Resource Include="Resources\picture.png" />
+    <Resource Include="Resources\PMEZMH.jpg" />
+    <Resource Include="Resources\S72AM3.jpg" />
+    <Resource Include="Resources\UER2QD.jpg" />
   </ItemGroup>
 
 </Project>
