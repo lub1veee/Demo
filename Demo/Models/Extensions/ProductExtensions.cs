@@ -45,29 +45,52 @@ public partial class Product
             AppDomain.CurrentDomain.BaseDirectory, ImagesFolder, Path.GetFileName(fileName));
     }
 
+    private const string ResourcePackPrefix = "pack://application:,,,/Resources/";
     public BitmapImage ImageSource
     {
         get
         {
-            string path = GetImageFullPath(PlaceholderFileName);
-
             if (!string.IsNullOrWhiteSpace(Image))
             {
-                string candidate = GetImageFullPath(Image);
+                string fileName = Path.GetFileName(Image);
+                string fullPath = GetImageFullPath(fileName);
 
-                if (File.Exists(candidate))
+                if (File.Exists(fullPath))
                 {
-                    path = candidate;
+                    return LoadBitmap(new Uri(fullPath));
+                }
+
+                BitmapImage? embedded = TryLoadEmbedded(fileName);
+
+                if (embedded != null)
+                {
+                    return embedded;
                 }
             }
 
-            var bitmap = new BitmapImage();
-            bitmap.BeginInit();
-            bitmap.CacheOption = BitmapCacheOption.OnLoad;
-            bitmap.UriSource = new Uri(path);
-            bitmap.EndInit();
-            bitmap.Freeze();
-            return bitmap;
+            return LoadBitmap(new Uri(ResourcePackPrefix + PlaceholderFileName));
         }
+    }
+    private static BitmapImage? TryLoadEmbedded(string fileName)
+    {
+        try
+        {
+            return LoadBitmap(new Uri(ResourcePackPrefix + fileName));
+        }
+        catch (IOException)
+        {
+            return null;
+        }
+    }
+
+    private static BitmapImage LoadBitmap(Uri imageUri)
+    {
+        var bitmap = new BitmapImage();
+        bitmap.BeginInit();
+        bitmap.CacheOption = BitmapCacheOption.OnLoad;
+        bitmap.UriSource = imageUri;
+        bitmap.EndInit();
+        bitmap.Freeze();
+        return bitmap;
     }
 }

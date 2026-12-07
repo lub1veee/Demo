@@ -36,7 +36,7 @@ namespace Demo.Pages
             }
         }
 
-        private void AuthClick(object sender, RoutedEventArgs e)
+        private void LogInClick(object sender, RoutedEventArgs e)
         {
             string loginUser = LoginTextBox.Text.Trim();
             string passUser = PasswordBox.Password;
@@ -81,7 +81,7 @@ namespace Demo.Pages
                     "Ошибка подключения", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        private void GuestClick(object sender, RoutedEventArgs e)
+        private void NoLoginClick(object sender, RoutedEventArgs e)
         {
             Session.CurrentUser = null;
             NavigationService.Navigate(new CatalogPage());
