@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Demo"
         mc:Ignorable="d"
-        Title="MainWindow" Height="600" Width="1000" MinHeight="500" MinWidth="900">
+        FontFamily="Arial" FontSize="14"
+        Title="MainWindow" Height="720" Width="1000" MinHeight="500" MinWidth="900">
     <Grid>
         <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
     </Grid>
