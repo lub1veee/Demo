@@ -37,7 +37,7 @@ namespace Demo.Pages
             try
             {
                 using var context = new ToyShopContext();
-                User? user = context.Users.FirstOrDefault(item => item.Login == loginUser);
+                User? user = context.Users.FirstOrDefault(u => u.Login == loginUser);
 
                 if (user == null)
                 {

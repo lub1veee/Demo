@@ -20,8 +20,8 @@ namespace Demo.Pages
             _existingOrder = _isNew
                 ? null
                 : _context.Orders
-                    .Include(item => item.OrderProducts).ThenInclude(item => item.Product)
-                    .First(item => item.Id == orderId!.Value);
+                    .Include(o => o.OrderProducts).ThenInclude(op => op.Product)
+                    .First(o => o.Id == orderId!.Value);
 
             Title = _isNew ? "Игрушки — Добавление заказа" : "Игрушки — Редактирование заказа";
             LoadLookups();
@@ -32,11 +32,11 @@ namespace Demo.Pages
         {
             try
             {
-                StatusComboBox.ItemsSource = _context.Statuses.OrderBy(item => item.Id).ToList();
-                PointComboBox.ItemsSource = _context.AdressPoints.OrderBy(item => item.Adress).ToList();
+                StatusComboBox.ItemsSource = _context.Statuses.OrderBy(s => s.Id).ToList();
+                PointComboBox.ItemsSource = _context.AdressPoints.OrderBy(ap => ap.Adress).ToList();
                 ClientComboBox.ItemsSource = _context.Users
-                    .Where(item => item.RoleId == ClientRoleId)
-                    .OrderBy(item => item.FullName)
+                    .Where(u => u.RoleId == ClientRoleId)
+                    .OrderBy(u => u.FullName)
                     .ToList();
             }
             catch (Exception ex)
@@ -60,7 +60,7 @@ namespace Demo.Pages
             HeaderTextBlock.Text = $"Редактирование заказа №{_existingOrder.Id}";
             ItemsTextBox.Text = string.Join(
                 Environment.NewLine,
-                _existingOrder.OrderProducts.Select(item => $"{item.Product.Article}, {item.Quantity}"));
+                _existingOrder.OrderProducts.Select(op => $"{op.Product.Article}, {op.Quantity}"));
             ClientComboBox.SelectedValue = _existingOrder.UserId;
             GetCodeTextBox.Text = _existingOrder.GetCode.ToString();
             StatusComboBox.SelectedValue = _existingOrder.StatusId;
@@ -111,10 +111,10 @@ namespace Demo.Pages
                 return false;
             }
 
-            List<string> articles = parsed.Select(item => item.Article).ToList();
+            List<string> articles = parsed.Select(p => p.Article).ToList();
             Dictionary<string, int> found = _context.Products
-                .Where(item => articles.Contains(item.Article))
-                .ToDictionary(item => item.Article, item => item.Id);
+                .Where(p => !string.IsNullOrEmpty(p.Article))
+                .ToDictionary(p => p.Article, p => p.Id);
             string? missing = articles.FirstOrDefault(article => !found.ContainsKey(article));
 
             if (missing != null)
@@ -123,7 +123,7 @@ namespace Demo.Pages
                 return false;
             }
 
-            items = parsed.Select(item => (found[item.Article], item.Quantity)).ToList();
+            items = parsed.Select(p => (found[p.Article], p.Quantity)).ToList();
             return true;
         }
 
@@ -190,7 +190,7 @@ namespace Demo.Pages
                 {
                     order = new Order
                     {
-                        Id = _context.Orders.Any() ? _context.Orders.Max(item => item.Id) + 1 : 1
+                        Id = _context.Orders.Any() ? _context.Orders.Max(o => o.Id) + 1 : 1
                     };
                     _context.Orders.Add(order);
                 }

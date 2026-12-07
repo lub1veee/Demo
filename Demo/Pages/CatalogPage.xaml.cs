@@ -131,13 +131,13 @@ namespace Demo.Pages
             switch (SortComboBox.SelectedIndex)
             {
                 case 1:
-                    return products.OrderBy(product => product.Quantity);
+                    return products.OrderBy(p => p.Quantity);
                 case 2:
-                    return products.OrderByDescending(product => product.Quantity);
+                    return products.OrderByDescending(p => p.Quantity);
                 case 3:
-                    return products.OrderBy(product => product.Price);
+                    return products.OrderBy(p => p.Price);
                 case 4:
-                    return products.OrderByDescending(product => product.Price);
+                    return products.OrderByDescending(p => p.Price);
                 default:
                     return products;
             }

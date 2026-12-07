@@ -30,12 +30,12 @@ namespace Demo.Pages
             {
                 using var context = new ToyShopContext();
                 OrdersListBox.ItemsSource = context.Orders
-                    .Include(item => item.AdressPoint)
-                    .Include(item => item.Status)
-                    .Include(item => item.User)
-                    .Include(item => item.OrderProducts).ThenInclude(item => item.Product)
+                    .Include(o => o.AdressPoint)
+                    .Include(o => o.Status)
+                    .Include(o => o.User)
+                    .Include(o => o.OrderProducts).ThenInclude(op => op.Product)
                     .AsNoTracking()
-                    .OrderBy(item => item.Id)
+                    .OrderBy(o => o.Id)
                     .ToList();
             }
             catch (Exception ex)
@@ -85,8 +85,8 @@ namespace Demo.Pages
             {
                 using var context = new ToyShopContext();
                 Order order = context.Orders
-                    .Include(item => item.OrderProducts)
-                    .First(item => item.Id == selected.Id);
+                    .Include(o => o.OrderProducts)
+                    .First(o => o.Id == selected.Id);
 
                 context.OrderProducts.RemoveRange(order.OrderProducts);
                 context.Orders.Remove(order);
