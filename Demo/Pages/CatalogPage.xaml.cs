@@ -43,11 +43,11 @@ namespace Demo.Pages
             try
             {
                 _allProducts = _context.Products
-                    .Include(item => item.Category)
-                    .Include(item => item.Manufacturer)
-                    .Include(item => item.Supplier)
+                    .Include(p => p.Category)
+                    .Include(p => p.Manufacturer)
+                    .Include(p => p.Supplier)
                     .AsNoTracking()
-                    .OrderBy(item => item.Id)
+                    .OrderBy(p => p.Id)
                     .ToList();
                 ApplyFilters();
             }

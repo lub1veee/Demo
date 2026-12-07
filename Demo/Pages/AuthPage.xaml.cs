@@ -2,6 +2,7 @@
 using Demo.Services;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -25,23 +26,65 @@ namespace Demo.Pages
         {
             InitializeComponent();
             _context = App.Context;
+            Loaded += AuthPage_Loaded;
         }
-
-        private void LogInClick(object sender, RoutedEventArgs e)
+        private void AuthPage_Loaded(object sender, RoutedEventArgs e)
         {
-            string loginUser = LoginTextBox.Text;
-            string passwordUsers = PasswordBox.Password;
-            var users = _context.Users.FirstOrDefault(u => u.Login == loginUser);
-            if(loginUser == "" && passwordUsers == "")
+            while (NavigationService.CanGoBack)
             {
-                MessageBox.Show("Не все поля заполнены!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
+                NavigationService.RemoveBackEntry();
             }
         }
 
-        private void NoLoginClick(object sender, RoutedEventArgs e)
+        private void AuthClick(object sender, RoutedEventArgs e)
         {
+            string loginUser = LoginTextBox.Text.Trim();
+            string passUser = PasswordBox.Password;
 
+            if (loginUser == "" || passUser == "")
+            {
+                MessageBox.Show(
+                    "Введите логин и пароль либо нажмите «Войти как гость».",
+                    "Не заполнены поля", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            try
+            {
+                var user = _context.Users.FirstOrDefault(u => u.Login == loginUser);
+
+                if (user == null)
+                {
+                    MessageBox.Show(
+                        "Пользователь с таким логином не найден. Проверьте логин и повторите ввод.",
+                        "Ошибка авторизации", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                if (passUser != user.Password)
+                {
+                    MessageBox.Show(
+                        "Неверный пароль. Проверьте раскладку клавиатуры и повторите ввод.",
+                        "Ошибка авторизации", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                Session.CurrentUser = user;
+                NavigationService.Navigate(new CatalogPage());
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Ошибка авторизации: {ex}");
+                MessageBox.Show(
+                    "Не удалось подключиться к базе данных. Убедитесь, что SQL Server запущен.\n\n"
+                    + ex.Message,
+                    "Ошибка подключения", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void GuestClick(object sender, RoutedEventArgs e)
+        {
+            Session.CurrentUser = null;
+            NavigationService.Navigate(new CatalogPage());
         }
     }
 }
