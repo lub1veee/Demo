@@ -12,6 +12,7 @@ namespace Demo.Pages
         private const int ClientRoleId = 3;
         private readonly int? _orderId;
         private readonly Order? _loadedOrder;
+
         public OrderEditPage(int? orderId)
         {
             InitializeComponent();
@@ -19,7 +20,7 @@ namespace Demo.Pages
             _context.ChangeTracker.Clear();
             _loadedOrder = orderId == null
                 ? null
-                : App.Context.Orders
+                : _context.Orders
                     .AsNoTracking()
                     .Include(o => o.OrderProducts).ThenInclude(op => op.Product)
                     .First(o => o.Id == orderId.Value);
@@ -66,15 +67,19 @@ namespace Demo.Pages
                 _loadedOrder.OrderProducts.Select(op => $"{op.Product.Article}, {op.Quantity}"));
             ClientComboBox.SelectedValue = _loadedOrder.UserId;
             GetCodeTextBox.Text = _loadedOrder.PickupCode.ToString();
-            StatusComboBox.SelectedValue = _loadedOrder.OrderStatus;
-            PointComboBox.SelectedValue = _loadedOrder.OrderPoint;
+            StatusComboBox.SelectedValue = _loadedOrder.OrderStatusId;
+            PointComboBox.SelectedValue = _loadedOrder.OrderPointId;
             OrderDatePicker.SelectedDate = _loadedOrder.OrderDate;
             DeliveryDatePicker.SelectedDate = _loadedOrder.DeliveryDate;
         }
 
-        private bool TryParseItems(out List<(int ProductId, int Quantity)> items, out string error)
+        private bool TryParseItems(
+            out List<(int ProductId, int Quantity)> items,
+            out string articlesSummary,
+            out string error)
         {
             items = new List<(int ProductId, int Quantity)>();
+            articlesSummary = "";
             error = "";
             var parsed = new List<(string Article, int Quantity)>();
             string[] lines = ItemsTextBox.Text.Split(
@@ -128,6 +133,7 @@ namespace Demo.Pages
             }
 
             items = parsed.Select(item => (found[item.Article], item.Quantity)).ToList();
+            articlesSummary = string.Join(", ", parsed.Select(item => item.Article));
             return true;
         }
 
@@ -135,7 +141,10 @@ namespace Demo.Pages
         {
             var errors = new List<string>();
 
-            if (!TryParseItems(out List<(int ProductId, int Quantity)> items, out string itemsError))
+            if (!TryParseItems(
+                out List<(int ProductId, int Quantity)> items,
+                out string articlesSummary,
+                out string itemsError))
             {
                 errors.Add(itemsError);
             }
@@ -187,18 +196,15 @@ namespace Demo.Pages
 
             try
             {
-                App.Context.ChangeTracker.Clear();
+                _context.ChangeTracker.Clear();
 
-                using var transaction = App.Context.Database.BeginTransaction();
+                using var transaction = _context.Database.BeginTransaction();
                 Order order;
 
                 if (_orderId == null)
                 {
-                    order = new Order
-                    {
-                        Id = _context.Orders.Any() ? _context.Orders.Max(o => o.Id) + 1 : 1
-                    };
-                    App.Context.Orders.Add(order);
+                    order = new Order();
+                    _context.Orders.Add(order);
                 }
                 else
                 {
@@ -206,6 +212,8 @@ namespace Demo.Pages
                         .Include(o => o.OrderProducts)
                         .First(o => o.Id == _orderId.Value);
                 }
+
+                order.Article = articlesSummary;
                 order.UserId = (int)ClientComboBox.SelectedValue;
                 order.PickupCode = getCode;
                 order.OrderStatusId = (int)StatusComboBox.SelectedValue;
@@ -233,6 +241,7 @@ namespace Demo.Pages
                 _context.SaveChanges();
                 transaction.Commit();
                 _context.ChangeTracker.Clear();
+
                 MessageBox.Show(
                     "Данные заказа сохранены.",
                     "Сохранение выполнено", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -242,9 +251,13 @@ namespace Demo.Pages
             {
                 Debug.WriteLine($"Ошибка сохранения заказа: {ex}");
                 _context.ChangeTracker.Clear();
+                string details = ex.InnerException?.InnerException?.Message
+                    ?? ex.InnerException?.Message
+                    ?? ex.Message;
+
                 MessageBox.Show(
                     "Не удалось сохранить заказ. Проверьте подключение к базе данных и повторите попытку.\n\n"
-                    + ex.Message,
+                    + details,
                     "Ошибка сохранения", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

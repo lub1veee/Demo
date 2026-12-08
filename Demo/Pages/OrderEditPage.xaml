@@ -17,7 +17,7 @@
             <TextBox x:Name="ItemsTextBox" Height="90" AcceptsReturn="True" />
 
             <TextBlock Text="Клиент" />
-            <ComboBox x:Name="ClientComboBox" DisplayMemberPath="FullName" SelectedValuePath="Id" />
+            <ComboBox x:Name="ClientComboBox" DisplayMemberPath="Fullname" SelectedValuePath="Id" />
 
             <TextBlock Text="Код для получения" />
             <TextBox x:Name="GetCodeTextBox" />
@@ -26,7 +26,7 @@
             <ComboBox x:Name="StatusComboBox" DisplayMemberPath="Name" SelectedValuePath="Id" />
 
             <TextBlock Text="Адрес пункта выдачи" />
-            <ComboBox x:Name="PointComboBox" DisplayMemberPath="OrderPoint" SelectedValuePath="Id" />
+            <ComboBox x:Name="PointComboBox" DisplayMemberPath="Address" SelectedValuePath="Id" />
 
             <TextBlock Text="Дата заказа" />
             <DatePicker x:Name="OrderDatePicker" Margin="4" />

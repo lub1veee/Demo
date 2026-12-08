@@ -1,6 +1,7 @@
 ﻿using Demo.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Win32;
+using System.Data.Common;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -200,11 +201,8 @@ namespace Demo.Pages
                 int supplierId = GetOrCreateSupplierId(SupplierTextBox.Text.Trim());
 
                 Product product = _isNew
-                    ? new Product
-                    {
-                        Id = _context.Products.Any() ? _context.Products.Max(p => p.Id) + 1 : 1
-                    }
-                    : _context.Products.First(p => p.Id == _productId!.Value);
+                            ? new Product()
+                            : _context.Products.First(p => p.Id == _productId!.Value);
 
                 oldImage = product.Photo;
 
@@ -244,7 +242,7 @@ namespace Demo.Pages
                     "Сохранение выполнено", MessageBoxButton.OK, MessageBoxImage.Information);
                 NavigationService.GoBack();
             }
-            catch (Exception ex)
+            catch (DbException ex)
             {
                 Debug.WriteLine($"Ошибка сохранения товара: {ex}");
                 _context.ChangeTracker.Clear();
@@ -256,7 +254,7 @@ namespace Demo.Pages
 
                 MessageBox.Show(
                     "Не удалось сохранить товар. Проверьте подключение к базе данных и повторите попытку.\n\n"
-                    + ex.Message,
+                    + ex.InnerException,
                     "Ошибка сохранения", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
